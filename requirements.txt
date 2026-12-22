@@ -1,0 +1,9 @@
+# Change 9 - declare every runtime dependency required by the Streamlit application.
+streamlit
+pandas
+numpy
+scipy
+scikit-learn
+joblib
+requests
+rapidfuzz
