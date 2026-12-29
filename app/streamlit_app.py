@@ -61,7 +61,8 @@ def load_resources():
     anime_catalog = anime_catalog.drop_duplicates(subset="name").set_index("name")
 
     # Change 22 - load the project-provided horizontal reference image once for the landing hero.
-    landing_image_path = PROJECT_DIR / "screenshots" / r"D:\PRJ1\PROJECT1\screenshots\download.jpg"
+    # Change 31 - resolve the tracked JPEG from the checkout on Windows and Linux.
+    landing_image_path = PROJECT_DIR / "screenshots" / "download.jpg"
     landing_image = base64.b64encode(landing_image_path.read_bytes()).decode("utf-8") if landing_image_path.exists() else None
 
     # Change 12 - rank broadly liked anime from local quality and user-rating volume.
@@ -405,7 +406,7 @@ def render_search_controls(button_key):
 
 def render_landing_page():
     background = (
-        f"url('data:image/png;base64,{landing_image}')" if landing_image else
+        f"url('data:image/jpeg;base64,{landing_image}')" if landing_image else
         "radial-gradient(circle at 70% 20%, #41236e, #0a0b13 65%)"
     )
     components.html(

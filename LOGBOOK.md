@@ -127,3 +127,7 @@
 
 - **Change 29:** Wrapped the landing view in a keyed container and hide it as soon as the results view starts rendering. Streamlit can retain dimmed widgets from the previous run while recommendations load.
 - **Change 30:** Updated the results wordmark from AniReco to YANIME.
+
+## Landing banner on Streamlit Cloud
+
+- **Change 31:** Replaced the Windows-only banner path with the repository-relative `screenshots/download.jpg` path and corrected the embedded image type to `image/jpeg`. The image was already tracked in Git. The gradient remains available when the image file is missing.
