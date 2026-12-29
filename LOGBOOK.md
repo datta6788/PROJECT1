@@ -115,3 +115,15 @@
 - Added `.cache/` to `.gitignore`. No new application source files were created; the database is created automatically at runtime. Temporary verification databases were removed.
 - Validation covered persistent success reuse, expiration, failure exclusion, retry after failure, syntax, and explicit SQLite connection closure on Windows. Cache read/write failures fall through to online requests/local fallback.
 - **Validation:** `python -m py_compile app/streamlit_app.py` and `git diff --check` passed. A Streamlit app test confirmed the landing renders without exceptions and a below-threshold search transitions into the left-rail confirmation state.
+
+## Git merge resolution — commit `4b35947`
+
+- The user resolved merge conflicts in `app/streamlit_app.py` and `requirements.txt` and completed the merge of remote `main` into local `main`.
+- Verified merge commit: `4b35947` (`Merge branch 'main' of https://github.com/datta6788/PROJECT1`).
+- Before this logbook update, the working tree was clean, no unmerged paths remained, and local `main` matched the recorded `origin/main` tracking reference with no ahead/behind commits. No fresh remote fetch was performed.
+- This follow-up edits only `LOGBOOK.md`; no application code was changed or revalidated, and no commit or push was performed by Codex.
+
+## Loading transition and YANIME branding
+
+- **Change 29:** Wrapped the landing view in a keyed container and hide it as soon as the results view starts rendering. Streamlit can retain dimmed widgets from the previous run while recommendations load.
+- **Change 30:** Updated the results wordmark from AniReco to YANIME.

@@ -30,6 +30,8 @@ st.markdown("""
     [data-testid="stImage"] img:hover { transform: scale(1.025); filter: brightness(1.08); }
     .brand-name { font-size: 2rem; font-weight: 800; letter-spacing: -.08rem; margin: 0; color: #f4f2ff; }
     .brand-name span { color: #8c54ff; }
+    /* Change 29 - hide retained landing widgets as soon as the results view starts rendering. */
+    [data-testid="stMainBlockContainer"]:has(.yanime-results-active) .st-key-yanime_landing { display: none; }
     .brand-tagline { color: #a7a2b6; margin: .1rem 0 2rem; font-size: .9rem; }
     .rail-label { color: #a7a2b6; font-size: .72rem; font-weight: 700; letter-spacing: .05rem; text-transform: uppercase; margin: 1.6rem 0 .25rem; }
     .rail-about { color: #aaa7b7; font-size: .86rem; line-height: 1.55; }
@@ -448,11 +450,14 @@ has_search_state = any(
     key in st.session_state for key in ("pending_match", "selected_anime", "show_popular")
 )
 if not has_search_state:
-    render_landing_page()
+    with st.container(key="yanime_landing"):
+        render_landing_page()
 else:
+    st.markdown('<span class="yanime-results-active" hidden></span>', unsafe_allow_html=True)
     rail, results = st.columns([1.05, 4.95], gap="large")
     with rail:
-        st.markdown('<p class="brand-name">ani<span>reco</span>✦</p>', unsafe_allow_html=True)
+        # Change 30 - use the project name in the results wordmark.
+        st.markdown('<p class="brand-name">YA<span>NIME</span>✦</p>', unsafe_allow_html=True)
         st.markdown('<p class="brand-tagline">Discover. Watch. Enjoy.</p>', unsafe_allow_html=True)
         st.markdown('<p class="rail-label">Search</p>', unsafe_allow_html=True)
         top_n = render_search_controls("rail_recommend")
