@@ -244,7 +244,6 @@ http://localhost:8501
 ## Future Improvements
 
 * Matrix Factorization (SVD)
-* Netflix-style recommendation UI
 * User accounts
 * Watchlist functionality
 * Personalized recommendations
@@ -272,9 +271,7 @@ Through this project I gained practical experience in:
 
 ---
 
-### Outputs
+### Application
 
-<img width="1894" height="978" alt="Screenshot 2026-05-31 195220" src="https://github.com/user-attachments/assets/3270af48-e34e-470e-9ec2-775975e8a746" />
-
-<img width="1900" height="981" alt="Screenshot 2026-05-31 195253" src="https://github.com/user-attachments/assets/c490a23b-8937-413d-8ffb-d7a837502e58" />
+https://project1-zxfndv2lthqysdv4a3kplp.streamlit.app/
 
