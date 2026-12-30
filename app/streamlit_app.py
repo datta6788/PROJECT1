@@ -463,10 +463,6 @@ else:
         st.markdown('<p class="rail-label">Search</p>', unsafe_allow_html=True)
         top_n = render_search_controls("rail_recommend")
         st.markdown('<p class="rail-label">About</p>', unsafe_allow_html=True)
-        st.markdown(
-            '<p class="rail-about">YANIME blends content similarity, community rating patterns, and a hybrid score to help you find your next show.</p>',
-            unsafe_allow_html=True,
-        )
     with results:
         if "pending_match" in st.session_state:
             render_pending_match()
