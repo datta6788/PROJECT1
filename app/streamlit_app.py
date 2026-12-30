@@ -462,7 +462,6 @@ else:
         st.markdown('<p class="brand-tagline">Discover. Watch. Enjoy.</p>', unsafe_allow_html=True)
         st.markdown('<p class="rail-label">Search</p>', unsafe_allow_html=True)
         top_n = render_search_controls("rail_recommend")
-        st.markdown('<p class="rail-label">About</p>', unsafe_allow_html=True)
     with results:
         if "pending_match" in st.session_state:
             render_pending_match()
